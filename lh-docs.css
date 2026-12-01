@@ -1,0 +1,15 @@
+/* Akzentfarben & Handy-Anpassungen für exportierte Notebooks (Jupyter / Quarto) */
+::selection { background: #c12872; color: #fff; }
+a, a:visited { color: #c12872; }
+a:hover { color: #a91f63; }
+img, svg, video { max-width: 100%; height: auto; }
+/* breite Tabellen und Code scrollen in sich statt die Seite zu verbreitern */
+table.dataframe, .jp-RenderedHTMLCommon table, .cell-output table { display: block; max-width: 100%; overflow-x: auto; }
+pre, .jp-OutputArea-output pre, .sourceCode { overflow-x: auto; max-width: 100%; }
+.jp-Cell, .jp-OutputArea, .jp-OutputArea-child, .jp-OutputArea-output, .jp-InputArea, .jp-InputArea-editor { min-width: 0; max-width: 100%; }
+h1, h2, h3 { letter-spacing: -.01em; }
+@media (max-width: 600px) {
+  body.jp-Notebook { padding: 8px !important; }
+  .jp-InputPrompt, .jp-OutputPrompt { display: none !important; }
+  .jp-Cell { padding: 4px 0 !important; }
+}

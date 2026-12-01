@@ -1,0 +1,44 @@
+/* ==========================================================================
+   luca.hindelang – Marken-Kopfzeile für erzeugte Seiten
+   (Jupyter-/Quarto-Exporte, 3D-Viewer). Wird nur ergänzt, Inhalte bleiben.
+   ========================================================================== */
+.lh-bar {
+  position: sticky; top: 0; z-index: 2000;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px max(14px, calc((100% - 1100px) / 2));
+  background: rgba(10, 10, 10, .92);
+  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  color: #fff; font: 14px/1.3 ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  -webkit-font-smoothing: antialiased; box-sizing: border-box;
+}
+.lh-bar * { box-sizing: border-box; }
+.lh-bar--overlay { position: fixed; left: 0; right: 0; top: 0; background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,0)); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 22px; pointer-events: none; }
+.lh-bar--overlay a { pointer-events: auto; }
+.lh-bar__logo {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px;
+  border-radius: 9px; background: #1f1f1f; border: 1px solid rgba(255,255,255,.14); color: #fff !important;
+  text-decoration: none !important; font-size: 13px; font-weight: 800; letter-spacing: -.04em; white-space: nowrap;
+  transition: border-color .25s, transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.lh-bar__logo span { color: #c12872; }
+.lh-bar__logo:hover { border-color: #c12872; transform: rotate(-6deg); }
+.lh-bar__title { margin-right: auto; min-width: 0; }
+.lh-bar__eyebrow { display: block; color: #e0559a; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.lh-bar__eyebrow::before { content: "// "; opacity: .7; }
+.lh-bar__name { display: block; font-size: 16px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lh-bar__link {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #fff !important; text-decoration: none !important;
+  font-size: 12.5px; font-weight: 700; transition: border-color .2s, background .2s;
+}
+.lh-bar__link:hover { border-color: #c12872; background: rgba(193,40,114,.25); }
+.lh-bar__link.primary { background: #c12872; border-color: #c12872; }
+.lh-bar__link.primary:hover { background: #a91f63; }
+.lh-bar__link svg { width: 15px; height: 15px; }
+@media (max-width: 560px) {
+  .lh-bar { gap: 8px; padding: 8px 10px; }
+  .lh-bar__link span { display: none; }
+  .lh-bar__link { width: 34px; padding: 0; justify-content: center; }
+  .lh-bar__name { font-size: 14.5px; }
+}
