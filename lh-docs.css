@@ -13,3 +13,13 @@ h1, h2, h3 { letter-spacing: -.01em; }
   .jp-InputPrompt, .jp-OutputPrompt { display: none !important; }
   .jp-Cell { padding: 4px 0 !important; }
 }
+
+/* Kopfzeile über die volle Breite; Inhalt behält seinen Abstand */
+html { scroll-padding-top: 72px; }
+body.jp-Notebook { margin: 0 !important; padding: 0 !important; }
+body.jp-Notebook > main { padding: 18px; }
+.jp-OutputArea-output { overflow-x: auto; }
+/* Quarto: Inhaltsverzeichnis unter der Kopfzeile, Akzent pink */
+#quarto-margin-sidebar { top: 60px !important; }
+#TOC a.active, #TOC a:hover { color: #c12872 !important; border-color: #c12872 !important; }
+@media (max-width: 600px) { body.jp-Notebook { padding: 0 !important; } body.jp-Notebook > main { padding: 8px; } }
